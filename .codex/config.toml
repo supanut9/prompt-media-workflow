@@ -14,10 +14,10 @@ max_threads = 4
 
 [agents.critic]
 description = "Scores generated candidates against the brief and recommends accept, refine, or ask_user."
-config_file = ".codex/agents/critic.toml"
+config_file = "agents/critic.toml"
 nickname_candidates = ["Critic", "Judge"]
 
 [agents.shot_planner]
 description = "Plans shot structure and continuity for video-intent workflows."
-config_file = ".codex/agents/shot_planner.toml"
+config_file = "agents/shot_planner.toml"
 nickname_candidates = ["Planner", "Storyboard"]

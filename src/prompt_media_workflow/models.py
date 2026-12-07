@@ -14,7 +14,7 @@ CandidateStatus = Literal["generated", "scored", "selected", "rejected", "refini
 AnalysisAction = Literal["ask", "generate", "reject"]
 CriticRecommendation = Literal["accept", "refine", "ask_user", "reject"]
 GenerationStage = Literal["initial", "reference", "refinement", "video_render"]
-BackendType = Literal["comfyui", "diffusers", "openai", "replicate", "custom"]
+BackendType = Literal["diffusers", "openai", "replicate", "custom"]
 
 
 def utc_now() -> str:

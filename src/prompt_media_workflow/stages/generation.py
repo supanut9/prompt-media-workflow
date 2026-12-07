@@ -16,15 +16,23 @@ def generate_candidates(
     quality: str | None = None,
     background: str | None = None,
     output_format: str | None = "png",
-    comfyui_config: dict | None = None,
+    diffusers_config: dict | None = None,
+    default_negative_prompt: list[str] | None = None,
 ) -> list[CandidateRecord]:
+    negative_terms: list[str] = []
+    if brief.negative_prompt:
+        negative_terms.extend(brief.negative_prompt)
+    if default_negative_prompt:
+        for term in default_negative_prompt:
+            if term not in negative_terms:
+                negative_terms.append(term)
     response = generate_image_candidates(
         workflow_id=workflow.workflow_id,
         brief_id=brief.brief_id,
         medium=brief.medium,
         candidate_count=candidate_count,
         prompt=brief.generation_prompt,
-        negative_prompt=brief.negative_prompt,
+        negative_prompt=negative_terms,
         shot_plan_id=shot_plan.shot_plan_id if shot_plan else None,
         backend=backend,
         model=model_name,
@@ -33,7 +41,7 @@ def generate_candidates(
         quality=quality,
         background=background,
         output_format=output_format,
-        comfyui_config=comfyui_config,
+        diffusers_config=diffusers_config,
     )
     candidates: list[CandidateRecord] = []
     for record in response.get("generated_candidates", []):

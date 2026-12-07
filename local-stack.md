@@ -63,7 +63,7 @@ User Prompt
   -> Creative Brief Builder (Responses API)
   -> Prompt Builder (Responses API)
   -> Image Generator Adapter
-  -> Local Backend (ComfyUI / Diffusers)
+  -> Local Backend (Diffusers)
   -> Candidate Artifacts
   -> Critic (Responses API)
   -> Refiner (Responses API)
@@ -86,29 +86,7 @@ Recommended tool mapping:
   - `save_critic_result`
   - `export_final_asset`
 
-## Preferred Backend Options
-
-### Option A: ComfyUI
-
-Recommended default for v1.
-
-Why:
-
-- strong ecosystem
-- easy node-based experimentation
-- can be called from a local API
-- supports SDXL and Flux workflows
-- good fit for image-first experimentation
-
-Use ComfyUI when:
-
-- fast iteration matters
-- visual workflow control matters
-- the team may experiment with different generation graphs
-
-### Option B: Diffusers
-
-Recommended if you want a more code-centric stack.
+## Preferred Backend
 
 Why:
 
@@ -120,6 +98,7 @@ Use Diffusers when:
 
 - you want fewer external moving parts
 - you prefer backend behavior defined in Python rather than workflow JSON
+- you can host model weights locally (set `HF_HOME`, `HF_HUB_CACHE`, and `TRANSFORMERS_CACHE` to keep downloads between runs)
 
 ## Recommended Model Path
 
@@ -259,7 +238,6 @@ prompt-media-workflow/
     workflow_runner.py
     generators/
       base.py
-      comfyui.py
       diffusers.py
   data/
     workflows/
@@ -270,7 +248,7 @@ prompt-media-workflow/
 
 ## Generator Interface
 
-The workflow should depend on an abstract generator interface, not on ComfyUI directly.
+The workflow should depend on an abstract generator interface, not on any specific backend directly.
 
 Example:
 
@@ -323,8 +301,8 @@ Example:
       "candidate_id": "img_001",
       "asset_uri": "artifacts/wf_001/img_001.png",
       "seed": 12345,
-      "backend": "comfyui",
-      "model": "sdxl",
+      "backend": "diffusers",
+      "model": "sdxl-turbo",
       "status": "generated"
     }
   ]
@@ -335,10 +313,10 @@ Example:
 
 Recommended defaults:
 
-- backend: `comfyui`
-- model: `sdxl`
-- candidate count: `4`
-- output size: `1024x1024`
+- backend: `diffusers`
+- model: `sdxl-turbo` (or `sd-turbo` for faster previews)
+- candidate count: `1-2` depending on speed requirements
+- output size: `768x768` for previews, `1024x1024` for finals
 - clarification max turns: `2`
 - questions per turn: `3`
 
@@ -368,7 +346,7 @@ Mitigation:
 
 ### Backend Lock-In
 
-Calling ComfyUI directly from workflow code can create tight coupling.
+Calling a specific generator directly from workflow code can create tight coupling.
 
 Mitigation:
 
@@ -389,5 +367,5 @@ Mitigation:
 The recommended v1 implementation is:
 
 - Responses API for all text reasoning and workflow decisions
-- ComfyUI plus SDXL as the first local image generation backend
+- Diffusers (SD-Turbo for previews, SDXL-Turbo for finals) as the local image generation backend
 - backend abstraction from day one so the renderer can be replaced later

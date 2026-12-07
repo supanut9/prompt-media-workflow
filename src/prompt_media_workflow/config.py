@@ -30,3 +30,24 @@ def load_internal_config() -> dict:
 def get_openai_api_key() -> str | None:
     load_dotenv()
     return os.getenv("OPENAI_API_KEY")
+
+
+def apply_render_profile(app_config: dict, profile: str | None) -> dict:
+    if not profile:
+        return app_config
+    rendering = app_config.get("rendering")
+    if not isinstance(rendering, dict):
+        return app_config
+    profiles = rendering.get("profiles")
+    if not isinstance(profiles, dict):
+        return app_config
+    selected = profiles.get(profile)
+    if not isinstance(selected, dict):
+        return app_config
+    for key, value in selected.items():
+        if key == "diffusers" and isinstance(value, dict):
+            rendering.setdefault("diffusers", {})
+            rendering["diffusers"].update(value)
+        else:
+            rendering[key] = value
+    return app_config

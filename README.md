@@ -407,6 +407,68 @@ This prevents random retries and allows the system to refine the best branch ins
 - candidate gallery
 - refine and approve actions
 
+### Local CLI + Diffusers Backend
+
+The repository already ships a CLI entry point (`pmw`) that runs the full text workflow and then calls the configured generator backend. To use the new local diffusers path:
+
+1. Install the project and the diffusers stack:
+
+   ```bash
+   python3 -m pip install -e .
+   python3 -m pip install diffusers torch transformers accelerate safetensors
+   ```
+
+2. Export the runtime environment:
+
+   ```bash
+   export OPENAI_API_KEY=sk-...
+   export HF_HOME=$HOME/.cache/huggingface
+   export HF_HUB_CACHE=$HF_HOME/hub
+   ```
+
+   (Optional) Run `huggingface-cli login` if the chosen model requires auth.
+
+3. In `config/internal.json`, set:
+
+   ```json
+   "rendering": {
+     "backend": "diffusers",
+     "model": "stabilityai/sdxl-turbo",
+     "diffusers": {
+       "model_id": "stabilityai/sdxl-turbo",
+       "num_inference_steps": 20,
+       "guidance_scale": 7.0
+     }
+   }
+   ```
+
+4. Run the pipeline:
+
+   ```bash
+   pmw "retro cyberpunk courier racing along Tokyo rooftops" --medium image --quality high
+   ```
+
+   If the prompt analyzer requests clarification, the CLI will pause and ask each structured question before continuing. Use `--quality fast` (SD-Turbo) for previews or `--quality high` (SDXL-Turbo) for final renders, seed answers ahead of time (e.g. `--answer framing="wide shot" --answer mood=dramatic`), or add `--raw-output` to dump the final JSON instead of the summary view. A default negative prompt (defined in `config/internal.json`) is automatically appended to reduce duplicate subjects and extra limbs—edit that list to suit your art direction.
+
+Assets will be written under `artifacts/` and each candidate record will note `backend: "diffusers"` so critics and exporters can enforce the right policy.
+
+### Lightweight Web UI
+
+For a simple browser-based experience that mirrors the CLI loop:
+
+```bash
+python3 -m pip install -e .
+uvicorn prompt_media_workflow.ui.server:app --reload --port 8000
+```
+
+Open http://localhost:8000 and submit a prompt. The UI calls the same orchestrator:
+
+1. Collect prompt + optional medium and render profile (Fast vs High Quality).
+2. Run prompt analysis and clarification. If questions are needed, the page shows a form for each missing field (answers persist between turns).
+3. Once complete, the page displays the structured brief, your clarification answers, generated candidate assets, and the critic recommendation.
+
+This UI is intentionally minimal so it can be embedded into other tools or replaced with a richer front end later; it keeps all workflow logic in the shared `WorkflowRunner`.
+
 ## OpenAI-Aligned Build Direction
 
 If built on OpenAI first, the workflow should map to the platform like this:

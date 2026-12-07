@@ -119,7 +119,7 @@ Example:
 ### Backend Type
 
 ```json
-["comfyui", "diffusers", "openai", "replicate", "custom"]
+["diffusers", "openai", "replicate", "custom"]
 ```
 
 ## 1. Intake Request
@@ -503,7 +503,7 @@ Schema:
     "seed": { "type": ["integer", "null"] },
     "backend": {
       "type": ["string", "null"],
-      "enum": ["comfyui", "diffusers", "openai", "replicate", "custom", null]
+      "enum": ["diffusers", "openai", "replicate", "custom", null]
     },
     "model": { "type": ["string", "null"] }
   }
@@ -564,7 +564,7 @@ Schema:
     "seed": { "type": ["integer", "null"] },
     "backend": {
       "type": ["string", "null"],
-      "enum": ["comfyui", "diffusers", "openai", "replicate", "custom", null]
+      "enum": ["diffusers", "openai", "replicate", "custom", null]
     },
     "model": { "type": ["string", "null"] },
     "critic_score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },

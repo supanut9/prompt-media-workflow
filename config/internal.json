@@ -50,20 +50,62 @@
     "export_final_asset": true
   },
   "rendering": {
-    "backend": "openai",
-    "model": "gpt-image-1.5",
-    "candidate_count": 4,
-    "width": 1024,
-    "height": 1024,
-    "quality": "medium",
-    "background": "opaque",
+    "backend": "diffusers",
+    "model": "stabilityai/sd-turbo",
+    "candidate_count": 1,
+    "width": 768,
+    "height": 768,
     "format": "png",
-    "comfyui": {
-      "server_url": "http://127.0.0.1:8188",
-      "workflow_path": "comfyui/workflows/base.json",
-      "prompt_field": "{{PROMPT}}",
-      "negative_prompt_field": "{{NEGATIVE_PROMPT}}",
-      "timeout_seconds": 60
+    "default_negative_prompt": [
+      "duplicate",
+      "twins",
+      "extra limbs",
+      "extra arms",
+      "extra legs",
+      "multi-body",
+      "clone",
+      "disfigured",
+      "split face"
+    ],
+    "diffusers": {
+      "model_id": "stabilityai/sd-turbo",
+      "device": null,
+      "torch_dtype": "float16",
+      "guidance_scale": 5.5,
+      "num_inference_steps": 8,
+      "max_batch_size": 1
+    },
+    "profiles": {
+      "fast": {
+        "backend": "diffusers",
+        "model": "stabilityai/sd-turbo",
+        "candidate_count": 1,
+        "width": 768,
+        "height": 768,
+        "diffusers": {
+          "model_id": "stabilityai/sd-turbo",
+          "device": null,
+          "torch_dtype": "float16",
+          "guidance_scale": 5.5,
+          "num_inference_steps": 8,
+          "max_batch_size": 1
+        }
+      },
+      "high": {
+        "backend": "diffusers",
+        "model": "stabilityai/sdxl-turbo",
+        "candidate_count": 2,
+        "width": 1024,
+        "height": 1024,
+        "diffusers": {
+          "model_id": "stabilityai/sdxl-turbo",
+          "device": null,
+          "torch_dtype": "float16",
+          "guidance_scale": 6.5,
+          "num_inference_steps": 12,
+          "max_batch_size": 1
+        }
+      }
     }
   }
 }

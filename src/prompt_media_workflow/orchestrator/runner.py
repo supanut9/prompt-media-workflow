@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from uuid import uuid4
+
 from prompt_media_workflow.config import load_internal_config
 from prompt_media_workflow.models import IntakeRequest, WorkflowRecord
 from prompt_media_workflow.stages.brief_building import build_brief
@@ -25,8 +27,9 @@ class WorkflowRunner:
         self.app_config = app_config or load_internal_config()
 
     def create_workflow(self, request: IntakeRequest, ordinal: int = 1) -> WorkflowRecord:
+        workflow_suffix = uuid4().hex[:8]
         return WorkflowRecord(
-            workflow_id=f"{self.workflow_prefix}_{ordinal:03d}",
+            workflow_id=f"{self.workflow_prefix}_{workflow_suffix}",
             raw_prompt=request.raw_prompt,
             user_id=request.user_id,
             session_id=request.session_id,
@@ -52,7 +55,8 @@ class WorkflowRunner:
             quality=rendering_cfg.get("quality"),
             background=rendering_cfg.get("background"),
             output_format=rendering_cfg.get("format", "png"),
-            comfyui_config=rendering_cfg.get("comfyui"),
+            diffusers_config=rendering_cfg.get("diffusers"),
+            default_negative_prompt=rendering_cfg.get("default_negative_prompt"),
         )
         primary_candidate = candidates[0] if candidates else None
         critic_result = critique_candidate(primary_candidate, brief) if primary_candidate else None

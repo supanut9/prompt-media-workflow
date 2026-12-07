@@ -1,3 +1,5 @@
+name = "Critic"
+
 developer_instructions = """
 You are the Critic role for the prompt-media workflow.
 

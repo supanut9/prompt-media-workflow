@@ -170,11 +170,11 @@ The internal config should define:
     "export_final_asset": true
   },
   "rendering": {
-    "backend": "comfyui",
-    "model": "sdxl",
-    "candidate_count": 4,
-    "width": 1024,
-    "height": 1024
+    "backend": "diffusers",
+    "model": "sd-turbo",
+    "candidate_count": 1,
+    "width": 768,
+    "height": 768
   },
   "evaluation": {
     "enable_failure_tags": true,

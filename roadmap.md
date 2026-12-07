@@ -129,7 +129,7 @@ Goal:
 Scope:
 
 - generator base interface
-- ComfyUI adapter or Diffusers adapter
+- Diffusers adapter
 - artifact saving
 - candidate records
 - 4-candidate default image generation
@@ -137,8 +137,8 @@ Scope:
 Implementation tasks:
 
 1. create `generators/base.py`
-2. create `generators/comfyui.py`
-3. create normalized generator request and candidate output handling
+2. create normalized generator request and candidate output handling
+3. implement diffusers-backed generation pipeline
 4. save images to `artifacts/<workflow_id>/`
 5. save candidate metadata to `data/candidates/`
 6. connect generator stage to workflow runner
@@ -318,7 +318,7 @@ Create files in this order:
 5. `src/brief_builder.py`
 6. `src/prompt_builder.py`
 7. `src/generators/base.py`
-8. `src/generators/comfyui.py`
+8. `src/generators/diffusers.py`
 9. `src/workflow_runner.py`
 10. `src/critic.py`
 11. `src/refiner.py`
@@ -350,7 +350,7 @@ Mitigation:
 
 Failure mode:
 
-- workflow logic becomes ComfyUI-specific
+- workflow logic becomes backend-specific
 
 Mitigation:
 

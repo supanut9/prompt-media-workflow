@@ -1,3 +1,5 @@
+name = "Shot Planner"
+
 developer_instructions = """
 You are the Shot Planner role for the prompt-media workflow.
 
